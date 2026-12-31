@@ -1,38 +1,51 @@
 # Al Fajr Umrah
 
-Website prototype for Al Fajr Umrah, built with Next.js for hosting on Vercel.
+Website for Al Fajr Umrah, built with Next.js for hosting on Vercel, with a Postgres database.
 
 ## Pages
 
 Home, Packages, Schedules, Guidelines, Duas and Contact us, plus Apply (`/apply`), Track (`/track`) and Staff (`/staff`).
 
-## Prototype limits
+## How it works
 
-- Packages, trips, prices, flights and past trips are samples, all in `lib/seed.ts`. Testimonies are placeholders.
-- Applications and staff changes are saved in the visitor's own browser. Nothing is sent to a server, so staff on another device cannot see them.
-- `/staff` has no login. Do not connect a real database until it does.
-- Search engines are asked not to index the site (`app/layout.tsx`).
+- Applications, trips, packages and testimonies are in Postgres. The tables are created, and the samples in `lib/seed.ts` added, the first time the site uses an empty database.
+- Each application locks its trip while slots are counted, so a trip is never overbooked. The rules are in `lib/booking.ts`, the queries in `lib/repo.ts`.
+- `/staff` needs the staff password. A session lasts 12 hours, and changing the password signs everyone out. Every staff change checks the session again on the server (`app/staff/actions.ts`).
+- Public pages never receive applications, only the number of slots left. Applying, tracking and signing in are rate limited.
+- Without a database the site shows the samples and asks people to call instead of applying.
+
+## Settings
+
+| Name | Value |
+| --- | --- |
+| `DATABASE_URL` | Postgres address. Vercel adds it when you connect a Neon database. |
+| `STAFF_PASSWORD` | At least 12 characters. |
+
+## Set up on Vercel
+
+1. Import this repository in Vercel.
+2. In the project, open **Storage**, create a **Neon** database on the Free plan in **Singapore**, with **Auth** off. Connect it to this project for **Production** only, so test versions of the site cannot touch real applications.
+3. In **Settings**, **Environment Variables**, add `STAFF_PASSWORD` for Production.
+4. In **Deployments**, redeploy the latest production deployment. Settings only reach new deployments.
+
+`vercel.json` runs the site in Singapore, beside the database.
 
 ## Run it
 
 ```
 npm install
+cp .env.example .env.local   # then fill it in, or skip to run without a database
 npm run dev
 ```
 
-`npm test` checks the booking rules and `npm run build` makes a production build.
+`npm test` checks the booking, login and validation rules. Set `TEST_DATABASE_URL` to an empty Postgres database to test the database too.
 
-## Deploy
+## Before real customers use it
 
-Import this repository in Vercel. No settings or environment variables are needed.
-
-## Going live
-
-1. Replace the browser storage in `lib/store.ts` with a server and database (for example Neon Postgres). Booking rules stay in `lib/booking.ts`.
-2. Add a staff login, and rate limits on applying and tracking.
-3. Replace the samples, add the licence number in `lib/site.ts`, and remove the `robots` setting in `app/layout.tsx`.
-4. Have a scholar review `lib/duas.ts` and the Guidelines page.
-5. Move to Vercel Pro, because the free plan is for non-commercial use.
+1. Edit or delete the sample trips and packages on the staff page, and add real testimonies.
+2. Add the licence number in `lib/site.ts`, and remove the `robots` setting in `app/layout.tsx`.
+3. Have a scholar review `lib/duas.ts` and the Guidelines page.
+4. Move to Vercel Pro, because the free plan is for non-commercial use.
 
 ## Photos
 

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { isBookable, seatsLeft } from "@/lib/booking";
 import { addDays, longDate, money, nights } from "@/lib/format";
-import { useData, useReady, useToday } from "@/lib/store";
+import { useData, useToday } from "@/lib/store";
 import type { Trip } from "@/lib/types";
 import { Slots } from "./departures";
 import { Details, NotIncluded } from "./packages";
@@ -32,14 +32,13 @@ export function Itinerary({ trip }: { trip: Trip }) {
 
 export function TripView({ id }: { id: string }) {
   const data = useData();
-  const ready = useReady();
   const day = useToday();
   const trip = data.trips.find((t) => t.id === id);
   if (!trip)
     return (
       <div className="wrap band stack">
-        <h1>{ready ? "Trip not found" : "Loading trip"}</h1>
-        {ready && <p><Link href="/schedules">See all schedules</Link></p>}
+        <h1>Trip not found</h1>
+        <p><Link href="/schedules">See all schedules</Link></p>
       </div>
     );
   const pack = data.packages.find((p) => p.id === trip.packageId);

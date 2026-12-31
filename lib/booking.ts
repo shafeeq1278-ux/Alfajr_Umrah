@@ -1,3 +1,4 @@
+import { today } from "./format.ts";
 import type { Application, Data, Stage, Trip } from "./types.ts";
 
 export const JOURNEY: { stage: Stage; label: string; meaning: string }[] = [
@@ -15,7 +16,7 @@ export const STAGE_LABEL: Record<Stage, string> = {
   cancelled: "Cancelled",
 };
 
-const holdsSeat = (stage: Stage) => stage !== "waitlist" && stage !== "cancelled";
+export const holdsSeat = (stage: Stage) => stage !== "waitlist" && stage !== "cancelled";
 
 /** Infants travel on a parent's lap, so they do not use a slot. */
 export const seatsNeeded = (a: Pick<Application, "travellers">) =>
@@ -35,7 +36,7 @@ type Result = { ok: true; data: Data; application: Application } | { ok: false; 
 
 export function apply(data: Data, input: NewApplication, ref: string, now: string): Result {
   const trip = data.trips.find((t) => t.id === input.tripId);
-  if (!trip || !isBookable(trip, now.slice(0, 10)))
+  if (!trip || !isBookable(trip, today(new Date(now))))
     return { ok: false, error: "This trip is no longer taking applications. Please choose another trip." };
   const needed = seatsNeeded(input);
   if (needed < 1) return { ok: false, error: "Please include at least one adult or child on the application." };

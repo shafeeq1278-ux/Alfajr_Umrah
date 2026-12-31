@@ -16,6 +16,7 @@ export type Trip = {
   summary: string;
   flights: Flight[];
   days: Day[];
+  sample?: boolean; // made-up content, cleared when staff save the trip
 };
 
 export type DetailKind = "hotel" | "flight" | "visa" | "transport" | "meals" | "ziyarah" | "guide" | "insurance";
@@ -27,6 +28,7 @@ export type Package = {
   summary: string;
   details: Record<DetailKind, string>;
   excluded: string[];
+  sample?: boolean;
 };
 
 export type Stage =

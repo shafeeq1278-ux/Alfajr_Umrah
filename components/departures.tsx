@@ -44,11 +44,12 @@ export function Departures({ limit }: { limit?: number }) {
 export function PastTrips() {
   const data = useData();
   const trips = data.trips.filter((t) => t.state === "completed").sort((a, b) => b.start.localeCompare(a.start)).slice(0, 6);
+  if (!trips.length) return <p className="lead">Our past trips will appear here soon.</p>;
   return (
     <ul className="three past">
       {trips.map((t) => (
         <li key={t.id}>
-          <span className="small">{monthYear(t.start)}</span>
+          <span className="small">{monthYear(t.start)}{t.sample ? " (sample)" : ""}</span>
           <h3>{t.name}</h3>
           <p className="small">{t.summary}</p>
         </li>
@@ -61,6 +62,7 @@ export function Testimonies() {
   const { testimonies } = useData();
   const real = testimonies.filter((t) => !t.sample);
   const shown = (real.length ? real : testimonies).slice(0, 6);
+  if (!shown.length) return <p className="lead">Words from our pilgrims will appear here soon.</p>;
   return (
     <div className="three">
       {shown.map((t) => (
