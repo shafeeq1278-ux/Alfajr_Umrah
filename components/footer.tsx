@@ -10,13 +10,13 @@ export function Footer() {
           <div className="mark">
             <Image src="/images/logo.png" alt="" width={640} height={753} sizes="64px" />
             <div>
-              <p className="name">{SITE.name}</p>
+              <p className="name"><Link href="/">{SITE.name}</Link></p>
               <p className="small">From the Maldives to Makkah and Madinah</p>
             </div>
           </div>
           <nav aria-label="Footer">
             <ul>
-              {[...NAV, { href: "/apply", label: "Apply" }, { href: "/track", label: "Track an application" }].map((n) => (
+              {[...NAV.filter((n) => n.href !== "/"), { href: "/apply", label: "Apply" }, { href: "/track", label: "Track an application" }].map((n) => (
                 <li key={n.href}><Link href={n.href}>{n.label}</Link></li>
               ))}
             </ul>

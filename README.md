@@ -4,7 +4,7 @@ Website for Al Fajr Umrah, built with Next.js for hosting on Vercel, with a Post
 
 ## Pages
 
-Home, Packages, Schedules, Guidelines, Duas and Contact us, plus Apply (`/apply`), Track (`/track`) and Staff (`/staff`).
+Home, About us, Packages, Schedules, Guidelines, Duas and Contact us, plus Apply (`/apply`), Track (`/track`) and Staff (`/staff`).
 
 ## How it works
 
