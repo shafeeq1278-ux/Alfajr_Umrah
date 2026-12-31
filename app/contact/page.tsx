@@ -55,7 +55,7 @@ export default function Contact() {
   return (
     <div className="contact">
       <section className="contact-intro">
-        <Image src="/images/contact-kaaba.webp" alt="Pilgrims around the Kaaba in daylight, with the minarets and the Makkah clock tower behind" width={1000} height={1049} sizes="(max-width: 1080px) 400px, 480px" priority />
+        <Image src="/images/contact-kaaba-warm.webp" alt="Pilgrims around the Kaaba in daylight, with the minarets and the Makkah clock tower behind" width={1000} height={1049} sizes="(max-width: 1080px) 400px, 480px" priority />
         <Arch />
         <div className="contact-words">
           <p className="contact-label">Contact us</p>
