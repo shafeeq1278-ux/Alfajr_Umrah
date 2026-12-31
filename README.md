@@ -52,4 +52,4 @@ npm run dev
 No photo on the site needs a credit.
 
 - `kaaba-night.jpg` is [Kaaba at night](https://commons.wikimedia.org/wiki/File:Kaaba_at_night.jpg), CC0.
-- The rest are from Pexels under the [Pexels licence](https://www.pexels.com/license/). Photo numbers: `kaaba-arch` 31339194, `green-dome-day` 40812703, `package-day` 11667465, `package-night` 26436656, `package-madinah` 38498727, and in `items/`: `hotel` 31609726, `flight` 3912838, `visa` 4922086, `transport` 18029614, `meals` 20475775, `ziyarah` 34731474, `guide` 36318708, `insurance` 12585206.
+- The rest are from Pexels under the [Pexels licence](https://www.pexels.com/license/). Photo numbers: `kaaba-arch` 31339194, `green-dome-day` 40812703, `contact-kaaba` 32906507 (sky cut away), `package-day` 11667465, `package-night` 26436656, `package-madinah` 38498727, and in `items/`: `hotel` 31609726, `flight` 3912838, `visa` 4922086, `transport` 18029614, `meals` 20475775, `ziyarah` 34731474, `guide` 36318708, `insurance` 12585206.
