@@ -86,7 +86,7 @@ footer .credits { display: flex; justify-content: space-between; align-items: ba
 footer { isolation: isolate; overflow: clip; }
 footer .credits::before { content: ""; position: absolute; z-index: -1; inset: 0 -50vw; background: linear-gradient(to bottom, var(--night), #5a3f1c 18px, #b98222 36px, #f2b632 54px, #ffd04f); }
 footer .credits .small { max-width: none; font-size: .82rem; }
-footer .credits > a { flex: none; }
+footer .credits > a { flex: none; margin-left: auto; }
 footer.dark .credits, footer.dark .credits .small { color: var(--night); }
 footer.dark .credits a { color: inherit; }
 footer.dark .credits :focus-visible { outline-color: var(--night); }

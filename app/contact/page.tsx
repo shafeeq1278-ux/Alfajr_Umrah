@@ -18,6 +18,11 @@ export default function Contact() {
           <li><span>TikTok</span><a href={SITE.tiktok}>alfajrumrah.mv</a></li>
           <li><span>Website</span><a href={SITE.website}>alfajr.mv</a></li>
         </ul>
+        {/* Both licences require this credit while the photos are in use. */}
+        <p className="small" style={{ marginTop: 40, fontSize: ".82rem" }}>
+          Photos: <a href="https://commons.wikimedia.org/wiki/File:Tawaf_of_the_Kaaba.jpg">Tawaf of the Kaaba</a> by omar_chatriwala, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>;{" "}
+          <a href="https://commons.wikimedia.org/wiki/File:Green_dome,_Masjid_e_Nabawi,_Medina,_KSA.jpg">Green dome, Masjid e Nabawi</a> by Syed Wali Peeran, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Both cropped.
+        </p>
       </div>
     </>
   );

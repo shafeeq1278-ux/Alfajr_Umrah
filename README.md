@@ -49,4 +49,4 @@ npm run dev
 
 ## Photos
 
-Credits are in the site footer. Both photos are from Wikimedia Commons under CC BY 2.0 and CC BY-SA 4.0.
+Credits are at the bottom of the Contact us page. Both photos are from Wikimedia Commons under CC BY 2.0 and CC BY-SA 4.0.
