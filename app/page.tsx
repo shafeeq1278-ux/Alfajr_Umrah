@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <>
       <section className="hero dark">
-        <Image src="/images/kaaba-dusk.jpg" alt="Pilgrims performing tawaf around the Kaaba at dusk" fill sizes="100vw" priority />
+        <Image src="/images/kaaba-arch.jpg" alt="Pilgrims in prayer around the Kaaba at night, seen through a marble arch" fill sizes="100vw" priority />
         <div className="wrap">
           <h1>Travel for Umrah with Al Fajr</h1>
           <p>We take groups from the Maldives to Makkah and Madinah, with a guide beside you at every step.</p>
@@ -46,7 +46,7 @@ export default function Home() {
           <clipPath id="arch" clipPathUnits="objectBoundingBox"><path d="M0 1V.42C0 .22.3.16.5 0 .7.16 1 .22 1 .42V1z" /></clipPath>
         </svg>
         <div className="wrap split">
-          <Image className="arch" src="/images/green-dome.jpg" alt="The Green Dome of the Prophet's Mosque in Madinah" width={720} height={540} sizes="(max-width: 860px) 100vw, 520px" />
+          <Image className="arch" src="/images/green-dome-day.jpg" alt="The Green Dome of the Prophet's Mosque in Madinah" width={900} height={1200} sizes="(max-width: 860px) 100vw, 520px" />
           <div>
             <h2 style={{ marginBottom: 24 }}>From application to arrival</h2>
             <ol className="steps">

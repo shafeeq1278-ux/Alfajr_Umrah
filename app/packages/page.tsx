@@ -10,7 +10,7 @@ export default function Packages() {
         <h1>Umrah packages</h1>
         <p className="lead">See where you will stay, how you will travel and what is taken care of in each package.</p>
       </div></div>
-      <div className="wrap band"><PackageList /></div>
+      <div className="sky"><div className="wrap band"><PackageList /></div></div>
     </>
   );
 }
