@@ -1,6 +1,7 @@
 import type { Data, Day, Flight } from "./types.ts";
 
-// Everything in this file is SAMPLE content for the prototype. Replace it with real trips.
+// SAMPLE content. It fills a new database once, and staff then edit or delete it on the staff page.
+// Without a database the site shows it, but takes no applications.
 
 const excluded = ["Personal shopping and laundry", "Extra baggage", "Vaccinations", "Meals not listed above"];
 
@@ -25,7 +26,7 @@ const tenDays: Day[] = [
 export const SEED: Data = {
   packages: [
     {
-      id: "essential", name: "Essential Umrah", summary: "Everything you need for a well-guided Umrah, at a careful price.", excluded,
+      id: "essential", sample: true, name: "Essential Umrah", summary: "Everything you need for a well-guided Umrah, at a careful price.", excluded,
       details: {
         hotel: "Shared rooms for four, up to 600 m from the Haram and 300 m from the Prophet's Mosque",
         flight: "Return economy ticket from Malé, with 30 kg of baggage",
@@ -38,7 +39,7 @@ export const SEED: Data = {
       },
     },
     {
-      id: "ramadan", name: "Ramadan Umrah", summary: "Closer hotels and shared iftars, so you can spend your nights in prayer.", excluded,
+      id: "ramadan", sample: true, name: "Ramadan Umrah", summary: "Closer hotels and shared iftars, so you can spend your nights in prayer.", excluded,
       details: {
         hotel: "Rooms for three, up to 400 m from the Haram and 250 m from the Prophet's Mosque",
         flight: "Return economy ticket from Malé, with 30 kg of baggage",
@@ -51,7 +52,7 @@ export const SEED: Data = {
       },
     },
     {
-      id: "family", name: "Family Umrah", summary: "Private family rooms and an easier pace for children and grandparents.", excluded,
+      id: "family", sample: true, name: "Family Umrah", summary: "Private family rooms and an easier pace for children and grandparents.", excluded,
       details: {
         hotel: "A private room for each family, up to 700 m from the Haram and 350 m from the Prophet's Mosque",
         flight: "Return economy tickets from Malé, seated together where possible",
@@ -66,47 +67,40 @@ export const SEED: Data = {
   ],
   trips: [
     {
-      id: "january-2027", packageId: "essential", name: "January Umrah", state: "open", start: "2027-01-22", end: "2027-02-01",
+      id: "january-2027", sample: true, packageId: "essential", name: "January Umrah", state: "open", start: "2027-01-22", end: "2027-02-01",
       price: 29500, seats: 40, taken: 31, makkahHotel: "Sample Hotel Makkah, 600 m from the Haram",
       madinahHotel: "Sample Hotel Madinah, 300 m from the mosque",
       summary: "A calm ten-day programme before Ramadan, with time for worship in both cities.", flights: flights(1, "2027-01-22", "2027-01-31"), days: tenDays,
     },
     {
-      id: "ramadan-2027", packageId: "ramadan", name: "Ramadan Umrah", state: "open", start: "2027-02-12", end: "2027-02-22",
+      id: "ramadan-2027", sample: true, packageId: "ramadan", name: "Ramadan Umrah", state: "open", start: "2027-02-12", end: "2027-02-22",
       price: 38900, seats: 30, taken: 28, makkahHotel: "Sample Hotel Makkah, 400 m from the Haram",
       madinahHotel: "Sample Hotel Madinah, 250 m from the mosque",
       summary: "Fast, pray taraweeh and break your fast in the two holy mosques.", flights: flights(2, "2027-02-12", "2027-02-21"), days: tenDays,
     },
     {
-      id: "family-2027", packageId: "family", name: "School holiday Umrah", state: "open", start: "2027-06-18", end: "2027-06-28",
+      id: "family-2027", sample: true, packageId: "family", name: "School holiday Umrah", state: "open", start: "2027-06-18", end: "2027-06-28",
       price: 31500, seats: 45, taken: 6, makkahHotel: "Sample Hotel Makkah, 700 m from the Haram",
       madinahHotel: "Sample Hotel Madinah, 350 m from the mosque",
       summary: "A gentler pace for parents, children and grandparents travelling together.", flights: flights(3, "2027-06-18", "2027-06-27"), days: tenDays,
     },
     {
-      id: "september-2026", packageId: "essential", name: "September Umrah", state: "completed", start: "2026-09-04", end: "2026-09-14",
+      id: "september-2026", sample: true, packageId: "essential", name: "September Umrah", state: "completed", start: "2026-09-04", end: "2026-09-14",
       price: 28900, seats: 40, taken: 38, makkahHotel: "Sample Hotel Makkah", madinahHotel: "Sample Hotel Madinah",
       summary: "Ten days in Makkah and Madinah, with ziyarah to Uhud and Quba.", flights: flights(4, "2026-09-04", "2026-09-13"), days: tenDays,
     },
     {
-      id: "june-2026", packageId: "family", name: "June family Umrah", state: "completed", start: "2026-06-19", end: "2026-06-29",
+      id: "june-2026", sample: true, packageId: "family", name: "June family Umrah", state: "completed", start: "2026-06-19", end: "2026-06-29",
       price: 29900, seats: 45, taken: 45, makkahHotel: "Sample Hotel Makkah", madinahHotel: "Sample Hotel Madinah",
       summary: "Families from several islands made the journey together.", flights: flights(5, "2026-06-19", "2026-06-28"), days: tenDays,
     },
     {
-      id: "december-2025", packageId: "essential", name: "December Umrah", state: "completed", start: "2025-12-12", end: "2025-12-22",
+      id: "december-2025", sample: true, packageId: "essential", name: "December Umrah", state: "completed", start: "2025-12-12", end: "2025-12-22",
       price: 28500, seats: 35, taken: 33, makkahHotel: "Sample Hotel Makkah", madinahHotel: "Sample Hotel Madinah",
       summary: "Cooler weather and a small group, with daily lessons after Asr.", flights: flights(6, "2025-12-12", "2025-12-21"), days: tenDays,
     },
   ],
-  applications: [
-    {
-      ref: "AF-SAMPLE", tripId: "january-2027", name: "Sample Applicant", phone: "7000000", email: "sample@example.com",
-      island: "Malé", room: "Family room", needs: "", stage: "documents",
-      travellers: [{ name: "Sample Applicant", age: "adult" }, { name: "Sample Companion", age: "adult" }],
-      note: "Please bring two passport photos to the office this week.", createdAt: "2026-12-20T06:00:00.000Z",
-    },
-  ],
+  applications: [],
   testimonies: [
     { id: "s1", name: "Pilgrim's name", trip: "September Umrah", words: "A pilgrim's own words about the journey will appear here.", sample: true },
     { id: "s2", name: "Pilgrim's name", trip: "June family Umrah", words: "A family's memory of their first sight of the Kaaba will appear here.", sample: true },

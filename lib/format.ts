@@ -10,4 +10,4 @@ export const nights = (a: string, b: string) => Math.round((at(b).getTime() - at
 export const money = (n: number) => `MVR ${n.toLocaleString("en-US")}`;
 
 /** Today's date in the Maldives, whatever the visitor's own time zone is. */
-export const today = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Indian/Maldives" }).format(new Date());
+export const today = (now = new Date()) => new Intl.DateTimeFormat("en-CA", { timeZone: "Indian/Maldives" }).format(now);

@@ -61,7 +61,7 @@ export default function Home() {
 
       <section className="band sky">
         <div className="wrap">
-          <div className="bandhead"><h2>Past Umrah trips</h2><p className="small">Sample trips, to be replaced with your own</p></div>
+          <div className="bandhead"><h2>Past Umrah trips</h2></div>
           <PastTrips />
         </div>
       </section>

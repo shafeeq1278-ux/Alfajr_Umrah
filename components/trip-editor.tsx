@@ -1,8 +1,9 @@
 "use client";
 import { useState, type FormEvent } from "react";
-import { seatsNeeded } from "@/lib/booking";
-import { getData, saveData, useData } from "@/lib/store";
+import { deleteTrip, saveTrip } from "@/app/staff/actions";
+import { useData } from "@/lib/store";
 import type { Day, Flight, Trip } from "@/lib/types";
+import { DeleteButton, useSend } from "./use-send";
 
 const BLANK: Trip = {
   id: "", packageId: "", name: "", state: "open", start: "", end: "", price: 0, seats: 40, taken: 0,
@@ -13,23 +14,14 @@ const FLIGHT: [keyof Flight, string][] = [["date", "Date"], ["number", "Flight n
 export function TripEditor({ trip, onClose }: { trip?: Trip; onClose: () => void }) {
   const { packages } = useData();
   const [t, setT] = useState<Trip>(trip ?? BLANK);
-  const [error, setError] = useState("");
+  const { send, pending, error } = useSend();
   const set = (patch: Partial<Trip>) => setT({ ...t, ...patch });
   const setFlight = (i: number, patch: Partial<Flight>) => set({ flights: t.flights.map((f, x) => (x === i ? { ...f, ...patch } : f)) });
   const setDay = (i: number, patch: Partial<Day>) => set({ days: t.days.map((d, x) => (x === i ? { ...d, ...patch } : d)) });
 
   function save(e: FormEvent) {
     e.preventDefault();
-    if (t.end <= t.start) return setError("The return date must be after the departure date.");
-    const d = getData();
-    const held = d.applications
-      .filter((a) => a.tripId === t.id && a.stage !== "waitlist" && a.stage !== "cancelled")
-      .reduce((n, a) => n + seatsNeeded(a), 0);
-    if (t.seats < t.taken + held)
-      return setError(`${t.taken + held} slots are already taken (${held} from website applications), so the total cannot be lower than that.`);
-    const next: Trip = { ...t, id: t.id || `trip-${crypto.randomUUID().slice(0, 8)}` };
-    saveData({ ...d, trips: t.id ? d.trips.map((x) => (x.id === t.id ? next : x)) : [...d.trips, next] });
-    onClose();
+    send(() => saveTrip(t), onClose);
   }
 
   const text = (key: "name" | "makkahHotel" | "madinahHotel" | "summary", label: string) => (
@@ -83,7 +75,8 @@ export function TripEditor({ trip, onClose }: { trip?: Trip; onClose: () => void
         <button type="button" className="btn sm line" onClick={() => set({ days: [...t.days, { title: "", detail: "" }] })}>Add a day</button>
       </fieldset>
       {error && <p className="error" role="alert">{error}</p>}
-      <div className="row"><button className="btn">Save trip</button><button type="button" className="btn line" onClick={onClose}>Cancel</button></div>
+      <div className="row"><button className="btn" disabled={pending}>{pending ? "Saving" : "Save trip"}</button><button type="button" className="btn line" onClick={onClose}>Cancel</button></div>
+      {trip && <DeleteButton label={`Delete ${trip.name}`} question="Delete this trip for good?" action={async () => { const r = await deleteTrip(trip.id); if (r.ok) onClose(); return r; }} />}
     </form>
   );
 }

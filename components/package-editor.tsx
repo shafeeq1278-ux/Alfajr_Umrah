@@ -1,8 +1,10 @@
 "use client";
 import { useState, type FormEvent } from "react";
-import { getData, saveData, useData } from "@/lib/store";
+import { deletePackage, savePackage } from "@/app/staff/actions";
+import { useData } from "@/lib/store";
 import type { DetailKind, Package } from "@/lib/types";
 import { DETAILS } from "./icons";
+import { DeleteButton, useSend } from "./use-send";
 
 const blank = (): Package => ({
   id: "", name: "", summary: "", excluded: [],
@@ -27,20 +29,19 @@ export function PackageEditor() {
 }
 
 function Form({ pack, onClose }: { pack: Package; onClose: () => void }) {
+  const { send, pending, error } = useSend();
   function save(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const get = (k: string) => String(form.get(k) ?? "").trim();
     const next: Package = {
-      id: pack.id || `package-${crypto.randomUUID().slice(0, 8)}`,
+      id: pack.id,
       name: get("name"),
       summary: get("summary"),
       details: Object.fromEntries(DETAILS.map((d) => [d.kind, get(d.kind)])) as Record<DetailKind, string>,
-      excluded: [...new Set(get("excluded").split("\n").map((x) => x.trim()).filter(Boolean))],
+      excluded: get("excluded").split("\n"),
     };
-    const d = getData();
-    saveData({ ...d, packages: pack.id ? d.packages.map((p) => (p.id === pack.id ? next : p)) : [...d.packages, next] });
-    onClose();
+    send(() => savePackage(next), onClose);
   }
   return (
     <form className="edit" onSubmit={save}>
@@ -54,7 +55,9 @@ function Form({ pack, onClose }: { pack: Package; onClose: () => void }) {
       </div>
       <p className="small">Leave a detail empty to hide it. The price comes from the package&apos;s trips.</p>
       <div className="field"><label htmlFor="p-exc">Not included, one per line</label><textarea id="p-exc" name="excluded" rows={4} defaultValue={pack.excluded.join("\n")} /></div>
-      <div className="row"><button className="btn">Save package</button><button type="button" className="btn line" onClick={onClose}>Cancel</button></div>
+      {error && <p className="error" role="alert">{error}</p>}
+      <div className="row"><button className="btn" disabled={pending}>{pending ? "Saving" : "Save package"}</button><button type="button" className="btn line" onClick={onClose}>Cancel</button></div>
+      {pack.id && <DeleteButton label={`Delete ${pack.name}`} question="Delete this package for good?" action={async () => { const r = await deletePackage(pack.id); if (r.ok) onClose(); return r; }} />}
     </form>
   );
 }

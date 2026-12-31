@@ -1,23 +1,28 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { apply, isBookable, newRef, seatsLeft, seatsNeeded } from "@/lib/booking";
+import { sendApplication } from "@/app/actions";
+import { isBookable, seatsLeft, seatsNeeded } from "@/lib/booking";
 import { money, shortDate } from "@/lib/format";
-import { getData, saveData, useData, useToday } from "@/lib/store";
-import type { Application, Traveller } from "@/lib/types";
+import { SITE } from "@/lib/site";
+import { useData, useLive, useToday } from "@/lib/store";
+import type { Stage, Traveller } from "@/lib/types";
+import { MAX_TRAVELLERS, ROOMS } from "@/lib/validate";
+import { useSend } from "./use-send";
 
 type Row = Traveller & { key: number };
 
 export function ApplyForm({ initialTrip }: { initialTrip: string }) {
   const data = useData();
+  const live = useLive();
   const day = useToday();
   const trips = data.trips.filter((t) => isBookable(t, day)).sort((a, b) => a.start.localeCompare(b.start));
   const [tripId, setTripId] = useState(initialTrip);
   const [others, setOthers] = useState<Row[]>([]);
   const nextKey = useRef(1);
-  const [error, setError] = useState("");
-  const [done, setDone] = useState<Application | null>(null);
-  const [unsaved, setUnsaved] = useState(false);
+  const { send, pending, error, setError } = useSend();
+  const requestId = useRef(""); // stays the same when the form is sent again after a lost connection
+  const [done, setDone] = useState<{ ref: string; stage: Stage } | null>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   useEffect(() => { if (done) heading.current?.focus(); }, [done]);
 
@@ -31,22 +36,27 @@ export function ApplyForm({ initialTrip }: { initialTrip: string }) {
     const form = new FormData(e.currentTarget);
     const get = (k: string) => String(form.get(k) ?? "").trim();
     if (!trip) return setError("Please choose a trip.");
-    if (!get("name") || others.some((o) => !o.name.trim())) return setError("Please enter the full name of each traveller.");
-    if (get("phone").replace(/\D/g, "").length < 7) return setError("Please enter a phone number with at least 7 digits.");
-    const result = apply(
-      getData(),
-      {
-        tripId, name: get("name"), phone: get("phone"), email: get("email"), island: get("island"), room: get("room"), needs: get("needs"),
-        travellers: [{ name: get("name"), age: "adult" }, ...others.map(({ name, age }) => ({ name: name.trim(), age }))],
-      },
-      newRef(),
-      new Date().toISOString(),
+    requestId.current ||= crypto.randomUUID();
+    send(
+      () => sendApplication(
+        {
+          tripId, name: get("name"), phone: get("phone"), email: get("email"), island: get("island"), room: get("room"), needs: get("needs"),
+          travellers: [{ name: get("name"), age: "adult" }, ...others.map(({ name, age }) => ({ name, age }))],
+        },
+        requestId.current,
+      ),
+      setDone,
     );
-    if (!result.ok) return setError(result.error);
-    setError("");
-    setUnsaved(!saveData(result.data));
-    setDone(result.application);
   }
+
+  if (!live)
+    return (
+      <div className="wrap band stack">
+        <h2>Online applications open soon</h2>
+        <p className="lead">To book a place now, call our office on <a href={SITE.phoneHref}>{SITE.phone}</a> or write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+        <div className="row"><Link className="btn" href="/schedules">See the schedules</Link></div>
+      </div>
+    );
 
   if (done) {
     const waiting = done.stage === "waitlist";
@@ -57,7 +67,6 @@ export function ApplyForm({ initialTrip }: { initialTrip: string }) {
         <p>Your reference</p>
         <p className="ref">{done.ref}</p>
         <p>Write it down. You need it, with your phone number, to track your application.</p>
-        {unsaved && <p className="error">This browser is blocking storage, so this sample application will be lost when you close the page.</p>}
         <div className="row"><Link className="btn" href={`/track?ref=${done.ref}`}>Track this application</Link><Link className="btn line" href="/guidelines">Read the guidelines</Link></div>
       </div>
     );
@@ -94,18 +103,18 @@ export function ApplyForm({ initialTrip }: { initialTrip: string }) {
               <button type="button" className="btn line" onClick={() => setOthers(others.filter((x) => x.key !== o.key))} aria-label={`Remove traveller ${i + 2}`}>Remove</button>
             </div>
           ))}
-          {others.length < 9
+          {others.length < MAX_TRAVELLERS - 1
             ? <button type="button" className="btn line" onClick={() => setOthers([...others, { key: nextKey.current++, name: "", age: "adult" }])}>Add a traveller</button>
             : <p className="small">For more than ten people, please contact our office.</p>}
         </fieldset>
         <div className="field"><label htmlFor="room">Room preference</label>
-          <select id="room" name="room" defaultValue="Shared with the group"><option>Shared with the group</option><option>Family room</option><option>Double room</option></select></div>
+          <select id="room" name="room" defaultValue={ROOMS[0]}>{ROOMS.map((r) => <option key={r}>{r}</option>)}</select></div>
         <div className="field"><label htmlFor="needs">Anything we should prepare for? <span className="hint">(optional)</span></label>
           <textarea id="needs" name="needs" rows={3} maxLength={600} placeholder="For example, a wheelchair or a ground-floor room" /></div>
-        <label className="check"><input type="checkbox" required /> <span>I agree that Al Fajr may contact me about this application.</span></label>
+        <label className="check"><input type="checkbox" required /> <span>I agree that Al Fajr may keep these details and contact me about this application.</span></label>
         <p className="small">Do not enter passport numbers here. Our office collects documents directly.</p>
         {error && <p className="error" role="alert">{error}</p>}
-        <button className="btn" type="submit" style={{ justifySelf: "start" }}>Send application</button>
+        <button className="btn" type="submit" style={{ justifySelf: "start" }} disabled={pending}>{pending ? "Sending" : "Send application"}</button>
       </form>
       <div className="panel sticky stack" aria-live="polite">
         <h3>{trip ? trip.name : "Your trip"}</h3>
