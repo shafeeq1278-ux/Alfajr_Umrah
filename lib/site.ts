@@ -6,7 +6,8 @@ export const SITE = {
   instagram: "https://www.instagram.com/alfajrumrah.mv",
   tiktok: "https://www.tiktok.com/@alfajrumrah.mv",
   website: "http://alfajr.mv/",
-  licence: "", // Ministry of Islamic Affairs licence number, shown in the footer once filled in
+  registration: "BN46012023",
+  licence: "", // Ministry of Islamic Affairs licence number. Until it is filled in, About us shows a placeholder.
 };
 
 export const NAV = [
