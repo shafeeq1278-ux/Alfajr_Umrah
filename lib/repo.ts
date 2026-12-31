@@ -49,8 +49,9 @@ export const createApplication = (input: NewApplication, requestId: string, now 
   transaction(async (db) => {
     const data = await lockTrip(db, input.tripId);
     if (!data) return fail("This trip is no longer taking applications. Please choose another trip.");
+    const trip = data.trips[0].name;
     const sent = await db.query<{ ref: string; stage: Stage }>("SELECT ref, stage FROM applications WHERE request_id = $1", [requestId]);
-    if (sent.rows.length) return { ok: true as const, ...sent.rows[0] };
+    if (sent.rows.length) return { ok: true as const, ...sent.rows[0], trip };
     const result = apply(data, input, newRef(), now);
     if (!result.ok) return result;
     const a = result.application;
@@ -59,7 +60,7 @@ export const createApplication = (input: NewApplication, requestId: string, now 
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)`,
       [a.ref, requestId, a.tripId, a.name, a.phone, a.email, a.island, a.room, a.needs, JSON.stringify(a.travellers), a.stage, a.note, a.createdAt],
     );
-    return { ok: true as const, ref: a.ref, stage: a.stage };
+    return { ok: true as const, ref: a.ref, stage: a.stage, trip };
   });
 
 export type Tracked = Pick<Application, "name" | "stage" | "note" | "createdAt"> & { travellers: number; trip: Trip };
@@ -149,6 +150,15 @@ export const deleteTestimony = (id: string): Promise<Outcome> =>
     await db.query("DELETE FROM testimonies WHERE id = $1", [id]);
     return { ok: true };
   });
+
+/** Remembers whether the last email alert went out, so the staff page can warn when they stop. */
+export const saveAlertError = (error: string) =>
+  transaction(async (db) => {
+    await db.query("INSERT INTO meta VALUES ('alert_error', $1) ON CONFLICT (key) DO UPDATE SET value = $1", [error]);
+  });
+
+export const lastAlertFailed = (): Promise<boolean> =>
+  transaction(async (db) => (await db.query("SELECT 1 FROM meta WHERE key = 'alert_error' AND value <> ''")).rowCount! > 0);
 
 /** Counts one attempt and says whether it is within the limit for this window. */
 export const allowAttempt = (key: string, limit: number, minutes: number): Promise<boolean> =>

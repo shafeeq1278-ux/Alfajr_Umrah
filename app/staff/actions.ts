@@ -2,6 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
+import { alertsOn, sendTest } from "@/lib/alert";
 import { STAGE_LABEL } from "@/lib/booking";
 import { hasDatabase } from "@/lib/db";
 import * as repo from "@/lib/repo";
@@ -40,6 +41,16 @@ async function change(work: () => Promise<Outcome>): Promise<Outcome> {
 
 const saveClean = <T>(clean: T | string, save: (value: T) => Promise<Outcome>) =>
   change(async () => (typeof clean === "string" ? fail(clean) : save(clean)));
+
+export async function sendTestAlert() {
+  return change(async () => {
+    if (!alertsOn()) return fail("Email alerts are not set up yet.");
+    const error = await sendTest(randomUUID());
+    if (error) console.error(`Test email failed. ${error}`);
+    await repo.saveAlertError(error);
+    return error ? fail(`The test email was not sent. ${error}`) : { ok: true };
+  });
+}
 
 export async function changeStage(ref: unknown, stage: unknown) {
   return change(async () =>

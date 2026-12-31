@@ -1,9 +1,11 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
-import { addTestimony, changeNote, changeStage, deleteApplication, deleteTestimony, signOut } from "@/app/staff/actions";
+import { addTestimony, changeNote, changeStage, deleteApplication, deleteTestimony, sendTestAlert, signOut } from "@/app/staff/actions";
+import type { AlertStatus } from "@/lib/alert";
 import { isBookable, JOURNEY, seatsLeft, seatsNeeded, STAGE_LABEL } from "@/lib/booking";
 import { shortDate } from "@/lib/format";
+import { SITE } from "@/lib/site";
 import { useData, useToday } from "@/lib/store";
 import type { Application, Stage, Trip } from "@/lib/types";
 import { PackageEditor } from "./package-editor";
@@ -13,7 +15,24 @@ import { DeleteButton, useSend } from "./use-send";
 const STAGES: Stage[] = [...JOURNEY.map((s) => s.stage), "waitlist", "cancelled"];
 type Tab = "Applications" | "Trips" | "Packages" | "Testimonies";
 
-export function Staff() {
+function Alerts({ status }: { status: AlertStatus }) {
+  const { send, pending, error } = useSend();
+  const [sent, setSent] = useState(false);
+  if (status === "off") return <p className="small">Email alerts are off, so please check this page for new applications.</p>;
+  return (
+    <div className="stack">
+      {status === "failing" && !error && <p className="error">The last email alert was not sent. Please check this page for new applications.</p>}
+      <div className="row">
+        <span className="small">New applications are emailed to {SITE.email}.</span>
+        <button className="btn sm line" disabled={pending} onClick={() => { setSent(false); send(sendTestAlert, () => setSent(true)); }}>{pending ? "Sending" : "Send a test email"}</button>
+      </div>
+      {sent && <p className="ok" role="status">Sent. Look in the inbox, and in Spam if it is not there.</p>}
+      {error && <p className="error" role="alert">{error}</p>}
+    </div>
+  );
+}
+
+export function Staff({ alerts }: { alerts: AlertStatus }) {
   const [tab, setTab] = useState<Tab>("Applications");
   const data = useData();
   const router = useRouter();
@@ -40,7 +59,8 @@ export function Staff() {
         {tab === "Trips" && <Trips />}
         {tab === "Packages" && <PackageEditor />}
         {tab === "Testimonies" && <TestimonyEditor />}
-        <div className="row" style={{ marginTop: 56 }}>
+        <div style={{ marginTop: 56, marginBottom: 20 }}><Alerts status={alerts} /></div>
+        <div className="row">
           <button className="btn sm line" onClick={() => router.refresh()}>Check for new applications</button>
           <button className="btn sm line" disabled={pending} onClick={() => send(signOut, () => router.refresh())}>Sign out</button>
         </div>

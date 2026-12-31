@@ -20,6 +20,7 @@ Home, Packages, Schedules, Guidelines, Duas and Contact us, plus Apply (`/apply`
 | --- | --- |
 | `DATABASE_URL` | Postgres address. Vercel adds it when you connect a Neon database. |
 | `STAFF_PASSWORD` | At least 12 characters. |
+| `RESEND_API_KEY` | Optional. Turns on email alerts for new applications. |
 
 ## Set up on Vercel
 
@@ -29,6 +30,10 @@ Home, Packages, Schedules, Guidelines, Duas and Contact us, plus Apply (`/apply`
 4. In **Deployments**, redeploy the latest production deployment. Settings only reach new deployments.
 
 `vercel.json` runs the site in Singapore, beside the database.
+
+## Email alerts
+
+Alerts go to the address in `lib/site.ts` through [Resend](https://resend.com), free up to 100 emails a day. Until a domain is verified there, Resend only delivers to the address that owns the account, so the account must use that same address. The staff page can send a test email and warns when the last alert failed.
 
 ## Run it
 
