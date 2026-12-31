@@ -73,7 +73,7 @@ export default function Contact() {
         ))}
         <ul className="contact-social">
           {FOLLOW.map((f) => (
-            <li key={f.label}><a href={f.href} aria-label={`${f.label}, ${f.text}`} title={f.label}><Line d={f.icon} /></a></li>
+            <li key={f.label}><a href={f.href} aria-label={`${f.label}, ${f.text}`} title={f.label}><Line d={f.icon} />{f.text}</a></li>
           ))}
         </ul>
       </section>
