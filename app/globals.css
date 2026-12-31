@@ -71,7 +71,7 @@ a { color: var(--copper); text-underline-offset: 3px; }
   .menu a[aria-current] { box-shadow: none; }
   .menu .btn { margin: 14px 0 0; }
 }
-footer .cols { display: grid; grid-template-columns: auto minmax(0, 440px) auto; justify-content: space-between; gap: 24px 48px; align-items: center; padding-block: 28px 22px; }
+footer .cols { display: grid; grid-template-columns: auto minmax(0, 440px) auto; justify-content: space-between; gap: 24px 48px; align-items: center; padding-block: 28px 4px; }
 footer .mark { display: flex; align-items: center; gap: 16px; }
 footer .mark img { width: 64px; }
 footer .name { font: 400 1.3rem/1.2 var(--display), serif; }
@@ -81,10 +81,15 @@ footer .reach { display: grid; grid-template-columns: auto auto; gap: 0 28px; }
 footer li a { display: inline-block; padding-block: 6px; text-decoration: none; }
 footer.dark li a { color: #f4f1ec; }
 footer.dark li a:hover { color: var(--gold); text-decoration: underline; }
-footer .credits { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; border-top: 1px solid #444; padding-block: 12px 16px; }
+footer .credits { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; position: relative; padding-block: 58px 14px; }
+/* A golden dawn rising out of black. The text below sits only on the solid gold part. */
+footer { isolation: isolate; overflow: clip; }
+footer .credits::before { content: ""; position: absolute; z-index: -1; inset: 0 -50vw; background: linear-gradient(to bottom, var(--night), #5a3f1c 18px, #b98222 36px, #f2b632 54px, #ffd04f); }
 footer .credits .small { max-width: none; font-size: .82rem; }
 footer .credits > a { flex: none; }
+footer.dark .credits, footer.dark .credits .small { color: var(--night); }
 footer.dark .credits a { color: inherit; }
+footer.dark .credits :focus-visible { outline-color: var(--night); }
 @media (max-width: 1100px) { footer .cols { grid-template-columns: 1fr auto; } footer nav { grid-column: 1 / -1; grid-row: 2; } }
 @media (max-width: 600px) {
   footer .cols { grid-template-columns: minmax(0, 1fr); gap: 16px; }
