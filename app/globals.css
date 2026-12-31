@@ -137,6 +137,28 @@ footer .small { max-width: none; }
 .pack .from b { display: block; font: 400 2.1rem/1.2 var(--display), serif; }
 .pack .dates li { padding-block: 8px; }
 
+/* Trip calendar */
+.cal { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+.month { border: 1px solid var(--line); border-radius: 4px; padding: 22px clamp(14px, 2vw, 22px); max-width: 560px; }
+.grid7 { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 6px; margin-block: 16px 14px; text-align: center; }
+.wd { font-size: .82rem; color: var(--soft); padding-bottom: 4px; }
+.day { position: relative; height: 46px; display: flex; flex-direction: column; }
+.run { flex: 1; transition: opacity .15s; }
+.run.dim { opacity: .3; }
+.run.from { border-radius: 23px 0 0 23px; }
+.run.to { border-radius: 0 23px 23px 0; }
+.num { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; line-height: 1.1; pointer-events: none; }
+.num.on { color: #fff; font-weight: 600; }
+.num .ico { width: 15px; height: 15px; stroke-width: 2; }
+.c0 { background: var(--copper); }
+.c1 { background: var(--dusk); }
+.c2 { background: var(--dome); }
+.c3 { background: #7a2e4d; }
+.month li { display: grid; grid-template-columns: 14px 1fr; gap: 12px; padding-block: 14px; border-top: 1px solid var(--line); }
+.month li:last-child { padding-bottom: 0; }
+.month li p { margin-block: 2px 8px; }
+.key { width: 14px; height: 14px; border-radius: 50%; margin-top: 7px; }
+
 /* Inner pages */
 .pagehead { padding-block: clamp(40px, 6vw, 76px); }
 .pagehead .lead { margin-top: 14px; }
