@@ -344,13 +344,11 @@ input[type="checkbox"] { width: 24px; min-height: 24px; flex: none; margin: 2px 
 .contact-text b { font-weight: 600; overflow-wrap: anywhere; }
 .contact-card .contact-text { border-left: 1px solid #c99a52; padding-left: 18px; }
 .contact-card b { font: 400 1.35rem/1.3 var(--display), serif; }
-.contact-social { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; }
-.contact-social li + li { border-left: 1px solid #d9bf9a; padding-left: 20px; }
-.contact-social a { display: flex; align-items: center; gap: 11px; min-height: 48px; font-size: .95rem; color: var(--ink); text-decoration: none; line-height: 1.4; }
-.contact-social a:hover b { text-decoration: underline; }
-.contact-social .ico { width: 24px; height: 24px; flex: none; }
+.contact-social { list-style: none; margin: 14px 0 0 -12px; padding: 0; display: flex; gap: 8px; }
+.contact-social a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; color: var(--ink); transition: color .2s; }
+.contact-social a:hover { color: #a9721c; }
+.contact-social .ico { width: 24px; height: 24px; }
 .contact-social .solid { fill: currentColor; stroke: none; }
-.contact-social .contact-text span { font-size: .85rem; }
 @media (max-width: 1080px) {
   .contact { grid-template-columns: minmax(0, 1fr); }
   .contact-intro { min-height: 540px; padding-top: 36px; }
@@ -361,7 +359,4 @@ input[type="checkbox"] { width: 24px; min-height: 24px; flex: none; margin: 2px 
   .contact-card { gap: 14px; padding: 15px 16px; }
   .contact-card .contact-text { padding-left: 14px; }
   .contact-card b { font-size: min(1.15rem, 4.5vw); }
-  .contact-social { grid-template-columns: minmax(0, 1fr); margin-top: 6px; }
-  .contact-social li + li { border-left: 0; border-top: 1px solid #e6d3b7; padding-left: 0; }
-  .contact-social a { min-height: 60px; }
 }
