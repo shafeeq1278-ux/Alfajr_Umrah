@@ -19,9 +19,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${display.variable} ${body.variable} ${arabic.variable}`} data-scroll-behavior="smooth">
       <body>
         <a className="skip" href="#main">Skip to content</a>
-        <div className="proto">
-          <p className="wrap">Prototype with sample trips and prices. Applications are saved only on this device and do not reach our office.</p>
-        </div>
         <Header />
         <main id="main">{children}</main>
         <Footer />

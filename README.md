@@ -30,7 +30,7 @@ Import this repository in Vercel. No settings or environment variables are neede
 
 1. Replace the browser storage in `lib/store.ts` with a server and database (for example Neon Postgres). Booking rules stay in `lib/booking.ts`.
 2. Add a staff login, and rate limits on applying and tracking.
-3. Replace the samples, add the licence number in `lib/site.ts`, and remove the prototype banner and `robots` setting in `app/layout.tsx`.
+3. Replace the samples, add the licence number in `lib/site.ts`, and remove the `robots` setting in `app/layout.tsx`.
 4. Have a scholar review `lib/duas.ts` and the Guidelines page.
 5. Move to Vercel Pro, because the free plan is for non-commercial use.
 
